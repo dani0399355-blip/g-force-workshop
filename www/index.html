@@ -13,64 +13,58 @@
       <span class="badge">GF</span>
       <div>
         <h1>G-Force Workshop</h1>
-        <p class="subtitle">Starter Build v1.0</p>
+        <p class="subtitle">Dashboard v1.1</p>
       </div>
     </div>
     <span id="net-status" class="status-pill online">Online</span>
   </header>
 
+  <nav class="dash-nav">
+    <button class="nav-tab active" data-tab="location">Location Workshop</button>
+    <button class="nav-tab" data-tab="tools">Tools & Catatan</button>
+  </nav>
+
   <main class="container">
-    <section class="card">
-      <div class="card-header">
-        <h2>Tes Penyimpanan Counter</h2>
-        <span class="tag">Local Storage</span>
-      </div>
-      <p class="desc">Uji apakah angka tetap tersimpan setelah aplikasi ditutup penuh.</p>
-      
-      <div class="counter-box">
-        <button id="btn-dec" class="btn btn-secondary" aria-label="Kurangi">-</button>
-        <span id="counter-value" class="counter-num">0</span>
-        <button id="btn-inc" class="btn btn-primary" aria-label="Tambah">+</button>
-      </div>
-      <button id="btn-reset-counter" class="btn btn-ghost full-width">Reset Angka</button>
-    </section>
+    <!-- TAB 1: LOCATION WORKSHOP -->
+    <div id="tab-location" class="tab-panel active">
+      <section class="card selector-card">
+        <label for="ws-select" class="select-label">Pilih Cabang Workshop:</label>
+        <select id="ws-select" class="ws-dropdown"></select>
+      </section>
 
-    <section class="card">
-      <div class="card-header">
-        <h2>Tes Input & Catatan</h2>
-        <span class="tag">Keyboard & Form</span>
-      </div>
-      <p class="desc">Pastikan keyboard muncul normal dan teks tersimpan otomatis.</p>
-      
-      <form id="note-form" class="input-group">
-        <input type="text" id="note-input" placeholder="Ketik catatan tes di sini..." autocomplete="off" />
-        <button type="submit" class="btn btn-primary">Simpan</button>
-      </form>
-      <div id="note-display" class="note-result">Belum ada catatan tersimpan.</div>
-    </section>
+      <div id="ws-detail-container"></div>
+    </div>
 
-    <section class="card">
-      <div class="card-header">
-        <h2>Diagnostik Sistem</h2>
-        <span class="tag">WebView Info</span>
-      </div>
-      <ul class="info-list">
-        <li>
-          <span>Status Storage</span>
-          <strong id="info-storage">Mengecek...</strong>
-        </li>
-        <li>
-          <span>Resolusi Layar</span>
-          <strong id="info-screen">-</strong>
-        </li>
-        <li>
-          <span>Platform</span>
-          <strong id="info-platform">-</strong>
-        </li>
-      </ul>
-    </section>
+    <!-- TAB 2: TOOLS & CATATAN -->
+    <div id="tab-tools" class="tab-panel">
+      <section class="card">
+        <div class="card-header">
+          <h2>Counter Cepat</h2>
+          <span class="tag">Local Storage</span>
+        </div>
+        <div class="counter-box">
+          <button id="btn-dec" class="btn btn-secondary">-</button>
+          <span id="counter-value" class="counter-num">0</span>
+          <button id="btn-inc" class="btn btn-primary">+</button>
+        </div>
+        <button id="btn-reset-counter" class="btn btn-ghost full-width">Reset Angka</button>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <h2>Catatan Singkat</h2>
+          <span class="tag">Tersimpan</span>
+        </div>
+        <form id="note-form" class="input-group">
+          <input type="text" id="note-input" placeholder="Ketik catatan di sini..." autocomplete="off" />
+          <button type="submit" class="btn btn-primary">Simpan</button>
+        </form>
+        <div id="note-display" class="note-result">Belum ada catatan tersimpan.</div>
+      </section>
+    </div>
   </main>
 
+  <script src="js/data.js"></script>
   <script src="js/storage.js"></script>
   <script src="js/app.js"></script>
 </body>
