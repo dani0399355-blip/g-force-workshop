@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0d0f12" />
+  <title>G-Force Workshop</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <span class="badge">GF</span>
+      <div>
+        <h1>G-Force Workshop</h1>
+        <p class="subtitle">Starter Build v1.0</p>
+      </div>
+    </div>
+    <span id="net-status" class="status-pill online">Online</span>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <div class="card-header">
+        <h2>Tes Penyimpanan Counter</h2>
+        <span class="tag">Local Storage</span>
+      </div>
+      <p class="desc">Uji apakah angka tetap tersimpan setelah aplikasi ditutup penuh.</p>
+      
+      <div class="counter-box">
+        <button id="btn-dec" class="btn btn-secondary" aria-label="Kurangi">-</button>
+        <span id="counter-value" class="counter-num">0</span>
+        <button id="btn-inc" class="btn btn-primary" aria-label="Tambah">+</button>
+      </div>
+      <button id="btn-reset-counter" class="btn btn-ghost full-width">Reset Angka</button>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>Tes Input & Catatan</h2>
+        <span class="tag">Keyboard & Form</span>
+      </div>
+      <p class="desc">Pastikan keyboard muncul normal dan teks tersimpan otomatis.</p>
+      
+      <form id="note-form" class="input-group">
+        <input type="text" id="note-input" placeholder="Ketik catatan tes di sini..." autocomplete="off" />
+        <button type="submit" class="btn btn-primary">Simpan</button>
+      </form>
+      <div id="note-display" class="note-result">Belum ada catatan tersimpan.</div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>Diagnostik Sistem</h2>
+        <span class="tag">WebView Info</span>
+      </div>
+      <ul class="info-list">
+        <li>
+          <span>Status Storage</span>
+          <strong id="info-storage">Mengecek...</strong>
+        </li>
+        <li>
+          <span>Resolusi Layar</span>
+          <strong id="info-screen">-</strong>
+        </li>
+        <li>
+          <span>Platform</span>
+          <strong id="info-platform">-</strong>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

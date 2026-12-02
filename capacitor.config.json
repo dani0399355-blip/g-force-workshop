@@ -1,0 +1,6 @@
+{
+  "appId": "com.gforce.workshop",
+  "appName": "G-Force Workshop",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
